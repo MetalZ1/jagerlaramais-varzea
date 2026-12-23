@@ -1,0 +1,17 @@
+{
+  "name": "jagerlaramais-varzea",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jagerlaramais: A Várzea do Fim. RPG de ação no navegador.",
+  "scripts": {
+    "montar": "node montar.mjs",
+    "teste": "npm run montar && node testes/partidas.cjs && node testes/comandos.cjs && node testes/celular.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
