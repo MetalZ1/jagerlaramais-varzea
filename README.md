@@ -24,6 +24,8 @@ Depois abra `site/index.html` no navegador.
 | Quero mudar | Arquivo |
 |---|---|
 | Falas, missões, itens, inimigos e números | `src/conteudo.js` |
+| Falas e finais das três runs | `src/historia.js` |
+| Chefes e missões das runs 2 e 3 | `src/runs.js` |
 | Chance de cair equipamento (`QUEDA`) e raridades (`RAR`) | `src/conteudo.js` |
 | Mapa do bairro e objetos | `src/mundo.js` |
 | Aparência dos personagens | `src/modelos.js` |
@@ -34,7 +36,7 @@ Depois abra `site/index.html` no navegador.
 ## Como trabalhamos
 
 1. Cada mudança nasce num ramo próprio, a partir do `main` atualizado.
-2. Ela entra por pull request. Um robô joga quatro partidas para ver se o jogo ainda chega ao fim.
+2. Ela entra por pull request. Um robô joga as três runs para ver se o jogo ainda chega ao fim.
 3. Ao entrar no `main`, o link de jogar atualiza em alguns minutos.
 
 ## Licenças de terceiros
