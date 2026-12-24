@@ -114,6 +114,25 @@ export function galo(){
   const pernas=[1,-1].map(l=>{ const g=grupo(raiz,.55*l,1.4,0), q=new Peca(); q.add(G.cil(.16,.14,1.2,8),'#e8a03a',[0,-.65,0]); for(let i=-1;i<2;i++) q.add(G.macia(.2,.16,.8,.05),'#e8a03a',[i*.22,-1.3,.3],[0,i*.4,0]); q.add(G.macia(.2,.16,.5,.05),'#e8a03a',[0,-1.3,-.3]); g.add(q.malha(m)); return g; });
   return {raiz,corpo,cab,asas,pernas,mats:[m]};
 }
+export function botijao(){
+  const raiz=grupo(null), corpo=grupo(raiz), m=mat(), p=new Peca();
+  p.add(G.cil(.36,.36,.7,16),'#3f78b8',[0,.75,0]).add(G.bola(.36,14),'#3f78b8',[0,1.08,0],[0,0,0],[1,.55,1]).add(G.bola(.36,14),'#35669c',[0,.42,0],[0,0,0],[1,.5,1]).add(G.aro(.2,.035,14),PRATA,[0,1.36,0],[1.571,0,0]).add(G.cil(.06,.06,.2,8),'#d9a93a',[0,1.34,0]).add(G.caixa(.5,.2,.02),'#f3ead8',[0,.62,.36])
+   .add(G.caixa(.2,.05,.04),'#1f2a38',[.14,1.06,.33],[0,0,-.4]).add(G.caixa(.2,.05,.04),'#1f2a38',[-.14,1.06,.33],[0,0,.4]);
+  corpo.add(p.malha(m)); const o=new T.MeshBasicMaterial({color:'#ff7a2a'}); for(const l of [1,-1]){ const e=new T.Mesh(G.bola(.06,8),o); e.position.set(.13*l,.95,.34); corpo.add(e); }
+  const pernas=[1,-1].map(l=>{ const g=grupo(corpo,.16*l,.32,0),q=new Peca(); q.add(G.cil(.06,.06,.24,8),'#2b2b2e',[0,-.12,0]).add(G.bola(.11,8),'#8a5a3a',[0,-.25,.05],[0,0,0],[1,.6,1.5]); g.add(q.malha(m)); return g; });
+  return {raiz,corpo,pernas,mats:[m]};
+}
+/* Carro do Ovo: kombi com alto-falante na capota e cara de poucos amigos. */
+export function kombi(){
+  const raiz=grupo(null), corpo=grupo(raiz), m=mat(), p=new Peca(), V='#34424c';
+  p.add(G.macia(2.2,1.1,4.4,.2),'#e8b83a',[0,1,0]).add(G.macia(2.1,1,4,.25),'#f3ead8',[0,1.95,-.1]).add(G.caixa(2.14,.55,2.8),V,[0,1.95,-.3]).add(G.caixa(1.7,.6,.08),V,[0,1.95,1.9],[-.1,0,0])
+   .add(G.caixa(.7,.12,.06),'#5a2a1a',[.42,2.32,1.95],[0,0,-.35]).add(G.caixa(.7,.12,.06),'#5a2a1a',[-.42,2.32,1.95],[0,0,.35]).add(G.macia(2.2,.18,.18,.05),PRATA,[0,.6,2.2]);
+  for(let i=0;i<7;i++) p.add(G.cone(.1,.24,4),'#fff6dc',[-.6+i*.2,.95,2.24],[Math.PI,0,0]);
+  for(const [x,z] of [[1,1.4],[-1,1.4],[1,-1.4],[-1,-1.4]]) p.add(G.cil(.44,.44,.3,14),'#2b2b2e',[x,.44,z],[0,0,1.571]).add(G.cil(.2,.2,.32,10),PRATA,[x,.44,z],[0,0,1.571]);
+  for(const l of [1,-1]) p.add(G.cil(.5,.12,.7,14),PRATA,[.5*l,2.85,.5],[1.571,0,0]); for(let i=0;i<12;i++) p.add(G.bola(.17,8),i%4?'#f3ead8':'#d9a27a',[-.6+(i%4)*.4,2.6+(i>7?.2:0),-1.4+(i/4|0)*.4],[0,0,0],[1,1.25,1]);
+  corpo.add(p.malha(m)); const o=new T.MeshBasicMaterial({color:'#ffd23a'}); for(const l of [1,-1]){ const e=new T.Mesh(G.bola(.2,10),o); e.position.set(.7*l,1.25,2.12); corpo.add(e); }
+  return {raiz,corpo,carro:1,mats:[m]};
+}
 export function gente({camisa,calca='#3d4a78',cabelo='#3b2a22',pele=PELE,crianca,fone,brilho}){
   const raiz=grupo(null), corpo=grupo(raiz), m=mat(), p=new Peca(), k=crianca?.72:1;
   p.add(G.macia(.7,.75,.42,.14),camisa,[0,1.15,0]).add(G.macia(.62,.3,.4,.1),calca,[0,.74,0]);

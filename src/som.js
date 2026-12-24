@@ -9,6 +9,7 @@ function chiado(t,d,f,v=.2,tipo='bandpass'){ const s=ac.createBufferSource(),q=a
 const EF={
   gira:t=>chiado(t,.14,900,.16), bate:t=>{ chiado(t,.09,2200,.35); nota(170,t,.11,'square',.16,70); }, crit:t=>{ chiado(t,.14,2600,.5); nota(240,t,.2,'square',.22,60); },
   tiro:t=>{ nota(140,t,.25,'sawtooth',.25,45); chiado(t,.2,500,.4,'lowpass'); }, boom:t=>{ nota(90,t,.45,'sine',.6,30); chiado(t,.4,380,.6,'lowpass'); },
+  buzina:t=>[0,.22].forEach(a=>{ nota(392,t+a,.2,'square',.12); nota(494,t+a,.2,'square',.1); }), choque:t=>{ chiado(t,.22,3400,.3); nota(1200,t,.2,'sawtooth',.08,200); }, apito:t=>nota(1800,t,.5,'sine',.07,2600),
   falei:t=>{ [0,.13].forEach((a,i)=>{ nota(520-i*90,t+a,.28,'sawtooth',.18,300); nota(780-i*120,t+a,.25,'square',.08,460); }); }, dano:t=>nota(210,t,.18,'sawtooth',.2,90),
   item:t=>{ nota(660,t,.12,'triangle',.2); nota(990,t+.07,.2,'triangle',.2); }, lenda:t=>[523,659,784,1046,1318].forEach((f,i)=>nota(f,t+i*.08,.6,'triangle',.22)), moeda:t=>{ nota(1400,t,.06,'square',.05); nota(1900,t+.05,.1,'square',.05); },
   nivel:t=>[392,523,659,784].forEach((f,i)=>nota(f,t+i*.1,.45,'triangle',.25)), cafe:t=>[0,.1,.2].forEach((a,i)=>nota(300+i*80,t+a,.12,'sine',.25,420+i*60)), morre:t=>nota(300,t,.22,'square',.09,60),

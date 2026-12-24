@@ -18,6 +18,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Robô joga quatro partidas até o fim
         run: node testes/partidas.cjs
+      - name: Quedas e salvamento em cada etapa
+        run: node testes/capitulo.cjs
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
   publicar:
