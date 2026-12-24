@@ -2,7 +2,8 @@
 export const QUEM={
   matheus:{n:'Matheus',cor:'#ff9a3c'}, vilker:{n:'Vilker',cor:'#c8ff35'}, vinicius:{n:'Vinicius',cor:'#6fd3ff'},
   chinela:{n:'Dona Chinela',cor:'#f3b0a0',img:'chinela'}, brava:{n:'Dona Chinela',cor:'#f3b0a0',img:'brava'},
-  catarino:{n:'Catarino',cor:'#ffc94a',img:'catarino'}
+  catarino:{n:'Catarino',cor:'#ffc94a',img:'catarino'}, neide:{n:'Neide da Feira',cor:'#d8a0ff'},
+  voz:{n:'Voz no alto-falante',cor:'#ff9a3c'}, ovo:{n:'Carro do Ovo',cor:'#ffd84a'}, outra:{n:'Outra voz',cor:'#c8ff35'}
 };
 export const ABERTURA=[
   ['matheus','Tá, mas esse jogo se passa onde?'],
@@ -21,16 +22,46 @@ export const FALAS={
     ['chinela','Vi, meu filho. Eu tava esperando.'],
     ['catarino','Tá todo mundo falando que são deuses.'],
     ['brava','Deus eu não sei. Sei que alguém escreveu "Odete" no meu tamanco e nunca me contou quem ela é. Vim perguntar.'],
-    ['catarino','O que caiu aqui tá atrás do portão da quadra, mas o portão tá sem luz. Os bichos levaram os três fusíveis.'],
-    ['catarino','Um tá lá em cima, no beco das geladeiras. Outro na pracinha do meio. O último, no campinho.'],
+    ['catarino','O que caiu aqui tá atrás do portão da quadra. Só que acabou a luz, e o portão é elétrico. Os bichos levaram os três fusíveis.'],
+    ['catarino','Um tá no beco das geladeiras, lá em cima. Outro na oficina, do lado de lá. O último, no campinho.'],
+    ['catarino','É longe. Mas a turma deixou garrafa de café pelo caminho. Quem senta lá, se cair, volta de lá.'],
     ['chinela','Assoa esse nariz e fica aí. A vó já volta.']],
-  catarinoEspera:[['catarino','Beco das geladeiras, pracinha e campinho. Três fusíveis. Eu iria junto, mas tô congestionado.']],
-  catarinoPronto:[['catarino','A senhora achou os três! O quadro de luz fica do lado do portão da quadra.']],
-  portaoFalta:[['chinela','Sem os três fusíveis, isso aqui não abre nem na chinelada.']],
+  /* o que o Catarino diz em cada etapa, se ela voltar para conversar */
+  catarinoVolta:{1:[['catarino','Beco das geladeiras, oficina e campinho. Três fusíveis. Eu iria junto, mas tô congestionado.']],
+    2:[['catarino','A senhora achou os três! O quadro de luz fica na pracinha do meio.']],
+    3:[['catarino','Vó, o poste falou comigo. Pediu para eu não contar para ninguém que ele tava com fome.']],
+    4:[['catarino','O Carro do Ovo passou aqui de ré. Cantando. Eu me escondi dentro da mochila.']],
+    5:[['catarino','A senhora pegou a chave? Então a quadra é lá em cima, depois da oficina.']],
+    6:[['catarino','Tá ouvindo esse cocoricó? Tá vindo da quadra. E tá grosso.']],
+    7:[['catarino','E aí, como é um deus de perto? Ele tem cheiro?']],
+    8:[['catarino','Aquela luz verde não tava ali ontem. As geladeiras tão tudo olhando para ela.']]},
+  portaoFalta:[['chinela','Sem os três fusíveis, isso aqui não liga nem na chinelada.']],
+  portaoTranca:[['chinela','Sem luz e com cadeado. Alguém não quer visita.']],
+  portaoAbre:[['chinela','Um cadeado desse tamanho para segurar galinha.'],['brava','Quero ver o tamanho dessa galinha.']],
+  luz:[
+    ['voz','EU SOU A VOZ QUE… alô? Tá saindo som? Alô, som. Um, dois.'],
+    ['chinela','Tá saindo, meu filho. Fala.'],
+    ['voz','Cof. MORTAL. O portão da quadra ainda tem um cadeado. A chave está no Carro do Ovo. Fui eu que botei ela lá.'],
+    ['brava','Você que botou?'],
+    ['voz','Que VI. Eu vi ela lá. Deus vê tudo.'],
+    ['voz','Ele não para para ninguém, só para freguesia. Ligue o alto-falante da caixa d\'água e o da ladeira. Por último, o da feira. Ele vem.'],
+    ['chinela','Deus que pede favor. Já vi de tudo nessa vida.'],
+    ['voz','Ah, e cuidado com as poças. A luz voltou… para tudo.']],
+  radioEspera:[['chinela','Esse é o da feira. Falta ligar os outros antes, senão ele não escuta.']],
+  neide:[
+    ['neide','Dona Chinela! Veio buscar o troco do tomate?'],
+    ['chinela','Que troco? Eu nunca comprei tomate aqui.'],
+    ['neide','Comprou ontem. E anteontem. Sempre o mesmo tomate.'],
+    ['chinela','Neide, eu cheguei hoje.'],
+    ['neide','Ué. Então tem alguém comprando tomate com a sua cara.']],
+  neideVolta:[['neide','O Carro do Ovo passa aqui na frente. Trinta ovos, dez reais e um atropelamento.']],
+  neideFim:[['neide','A senhora calou o Carro do Ovo. Hoje eu durmo até as sete.']],
+  kombi:[['ovo','Olha o ovo, olha o ovo! Trinta ovos por dez reais! Freguesa parada na pista ganha brinde!'],['chinela','Eu só vim pela chave. Ovo eu tenho em casa.']],
   galo:[['brava','Quem foi que deixou esse galo crescer desse jeito?']],
   deus:[
     ['matheus','Calma! Calma! Abaixa o tamanco! Eu sou… o deus deste mundo. Um deles. O bom.'],
-    ['brava','Deus com fone de ouvido.'],
+    ['brava','Deus com fone de ouvido. Era você no alto-falante.'],
+    ['matheus','Era a minha voz divina. O apito é do aparelho.'],
     ['matheus','Escuta. Os outros dois brigaram comigo. Cada um quer um final diferente para a sua história, e o deles é horrível. O meu é feliz.'],
     ['matheus','Só que eu preciso dos três itens lendários para escrever. Esse que o Galo guardava é o primeiro.'],
     ['chinela','E a Odete?'],
@@ -39,23 +70,48 @@ export const FALAS={
     ['brava','Dessa vez?'],
     ['matheus','Eu falei "dessa vez"? Falei "parabéns". Então… me entrega o Primeiro Prego?']],
   entrega:[['chinela','Toma. Mas eu guardei a sua cara, menino.'],['matheus','Obrigado. De verdade. (Um já foi.)'],['brava','Eu escuto o que vem entre parênteses.']],
-  recusa:[['brava','Primeiro a Odete. Depois o prego.'],['matheus','…Isso não estava no roteiro.'],['chinela','Então arruma um lápis.']]
+  recusa:[['brava','Primeiro a Odete. Depois o prego.'],['matheus','…Isso não estava no roteiro.'],['chinela','Então arruma um lápis.']],
+  /* a deixa do segundo deus: vem depois da escolha, nos dois caminhos */
+  gancho:[
+    ['outra','Dona Chinela? Tá me ouvindo? Não entrega mais nada para ele.','verde'],
+    ['matheus','Ih. Ele achou o microfone.'],
+    ['outra','Pergunta para ele quem é a Odete. Ele não sabe. Eu tenho uma foto dela.'],
+    ['matheus','Mentira dele! Isso nem tava combin… Isso é mentira dele.'],
+    ['brava','Combinado com quem?'],
+    ['matheus','…Com ninguém. Eu trabalho sozinho.'],
+    ['outra','Segue a luz verde. E traz o tamanco, que a vizinhança aqui é pior.'],
+    ['chinela','Eu vou. Mas se não tiver foto nenhuma, o tamanco entra primeiro.']]
 };
-export const SLOTS={arma:'Tamanco',avental:'Avental',oculos:'Óculos',meia:'Meia'};
+/* O que a voz fala enquanto ela segura cada alto-falante: [segundo, texto] */
+export const TRANSMISSAO={
+  0:[[0,'Testando. Se a senhora ouvir um apito, é normal.'],[6,'Os bichos detestam o apito. Eu devia ter avisado antes.'],[13,'Aguenta aí. Essa parte sempre demora.'],[20,'Pronto! Eu sabia que a senhora… digo, eu previ.']],
+  1:[[0,'De novo. Fica dentro do círculo, senão cai o sinal.'],[7,'A senhora tá indo bem. Da outra vez… esquece.'],[14,'Não cai agora, não. Dá um trabalho começar tudo de novo.'],[21,'Pegou! Agora só falta o da feira.']]};
+export const FIM={
+  entrega:['Um prego a menos','Matheus guardou o Primeiro Prego depressa demais. Atrás dos prédios, uma luz verde acendeu, e quem mora nela diz que conhece a Odete.'],
+  recusa:['Fora do roteiro','Dona Chinela ficou com o prego. Pela primeira vez, uma personagem disse uma fala que ninguém escreveu. E, atrás dos prédios, uma luz verde acendeu.']};
+/* ───── Equipamento ─────
+   Três peças: arma, armadura e bota. Só mudam atributos, não a aparência.
+   Toda peça tem o atributo de base (BASE) e mais alguns sorteados (af = quantos), que crescem com o nível em que ela caiu. */
+export const SLOTS={arma:'Arma',armadura:'Armadura',bota:'Bota'};
+/* p = chance em 100 de cada raridade, k = força dos atributos */
 export const RAR=[
-  {n:'Usado',cor:'#efe4cc',af:1,p:58},{n:'Ajeitado',cor:'#6fb4ff',af:2,p:29},{n:'Caprichado',cor:'#ffd84a',af:3,p:11},{n:'Gambiarra Lendária',cor:'#ff8a2a',af:3,p:2}];
-export const BASES={arma:['Tamanco de Jacarandá','Tamanco de Obra','Plataforma Setentista','Tamanco Dentado'],avental:['Avental de Brim','Avental de Churrasco','Avental Azulejado','Avental de Lona'],oculos:['Óculos de Leitura','Óculos de Correntinha','Lupa de Bula','Óculos Remendado'],meia:['Meia Listrada','Meia de Lã','Meia sem Par','Meia Três-Quartos']};
+  {n:'Usado',cor:'#efe4cc',af:1,p:44,k:1},{n:'Ajeitado',cor:'#6fb4ff',af:2,p:34,k:1.15},{n:'Caprichado',cor:'#ffd84a',af:3,p:18,k:1.35},{n:'Gambiarra Lendária',cor:'#ff8a2a',af:3,p:4,k:1.5}];
+/* Chance de um bicho comum largar equipamento. Cada um que não larga aumenta um pouco a chance do próximo. Os grandes sempre largam. */
+export const QUEDA={equip:.03,sobe:.004,cafe:.09};
+export const BASE={arma:'dano',armadura:'casca',bota:'vel'};
+export const BASES={arma:['Tamanco de Jacarandá','Tamanco de Obra','Plataforma Setentista','Tamanco Dentado'],armadura:['Avental de Lona','Colete de Tampa de Panela','Avental de Churrasco','Peitoral de Placa de Rua'],bota:['Galocha de Enchente','Botina de Obra','Bota de Quadrilha','Bota de Borracha']};
 export const SUFIXO=['da Feira','do Ferro-Velho','da Vizinha','de Domingo','do Puxadinho','da Laje','de Família'];
 export const AFIXOS={
-  dano:{n:v=>`+${v} de dano`,v:l=>2+l*.9,s:['arma','oculos']}, vida:{n:v=>`+${v} de vida`,v:l=>9+l*4,s:['avental','meia','oculos']},
-  casca:{n:v=>`+${v} de casca (reduz dano)`,v:l=>1+l*.5,s:['avental','meia']}, crit:{n:v=>`+${v}% de chance de crítico`,v:l=>4+l*.8,s:['arma','oculos']},
-  vel:{n:v=>`+${v}% de velocidade`,v:l=>5+l*.6,s:['meia']}, roubo:{n:v=>`Cura ${v} por acerto`,v:l=>1+l*.25,s:['arma']}, pac:{n:v=>`+${v}% de paciência por segundo`,v:l=>14+l*2,s:['oculos','avental']}
+  dano:{r:'Dano',n:v=>`+${v} de dano`,v:l=>3+l*1.1,s:['arma']}, crit:{r:'Crítico',u:'%',n:v=>`+${v}% de chance de crítico`,v:l=>5+l*.8,s:['arma','bota']},
+  roubo:{r:'Cura por acerto',n:v=>`Cura ${v} por acerto`,v:l=>1+l*.3,s:['arma']}, casca:{r:'Casca',n:v=>`+${v} de casca (reduz dano)`,v:l=>2+l*.55,s:['armadura']},
+  vida:{r:'Vida',n:v=>`+${v} de vida`,v:l=>14+l*5,s:['armadura','bota']}, pac:{r:'Paciência/s',u:'%',n:v=>`+${v}% de paciência por segundo`,v:l=>15+l*2,s:['arma','armadura']},
+  vel:{r:'Velocidade',u:'%',n:v=>`+${v}% de velocidade`,v:l=>6+l*.6,s:['bota']}, esq:{r:'Esquiva',u:'%',n:v=>`Esquiva volta ${v}% mais rápido`,v:l=>10+l*1.5,s:['bota']}
 };
 export const LENDAS=[
   {id:'virado',s:'arma',n:'Chinelo Virado',d:'Crítico causa o triplo do dano. Deixa ele virado e vê o que acontece.'},
   {id:'triplo',s:'arma',n:'O Corretivo da Família Toda',d:'O Corretivo dispara três tamancos.'},
-  {id:'eletrica',s:'meia',n:'Meia no Carpete',d:'A esquiva solta um choque em volta.'},
-  {id:'eco',s:'oculos',n:'Óculos de Quem Avisou',d:'“Já falei!” também tira metade da vida que falta dos inimigos comuns.'}];
+  {id:'eletrica',s:'bota',n:'Bota no Carpete',d:'A esquiva solta um choque em volta.'},
+  {id:'eco',s:'armadura',n:'Avental de Quem Avisou',d:'“Já falei!” também tira metade da vida que falta dos inimigos comuns.'}];
 export const HAB=[
   {id:'corretivo',t:'1',n:'O Corretivo',d:'Dispara o tamanco e explode onde bater.',custo:18,cd:.9},
   {id:'rodopio',t:'2',n:'Rodopio de Avental',d:'Gira e acerta tudo em volta, sem parar de andar.',custo:26,cd:5},
@@ -65,13 +121,32 @@ export const TIPOS={
   geladeira:{n:'Geladeira Possuída',vida:84,dano:15,vel:1.9,alc:8.5,cd:2.4,xp:22,raio:.65,ver:13},
   ratao:{n:'Rato Gato-Net',vida:380,dano:16,vel:4.6,alc:1.9,cd:1,xp:75,raio:.7,ver:12,elite:1},
   duplex:{n:'Geladeira Duplex',vida:430,dano:18,vel:2.1,alc:9,cd:1.9,xp:75,raio:.9,ver:13,elite:1},
+  botijao:{n:'Botijão Nervoso',vida:26,dano:26,vel:4.9,alc:2.1,cd:.2,xp:14,raio:.45,ver:12,explode:2.7},
+  kombi:{n:'Carro do Ovo',vida:2300,dano:24,vel:5,alc:3,cd:1,xp:200,raio:1.6,ver:40,chefe:1},
   galo:{n:'Galo de Concreto',vida:4200,dano:30,vel:3.2,alc:3.6,cd:1.5,xp:300,raio:1.5,ver:40,chefe:1}
 };
-/* [tipo, coluna, linha] no desenho do mapa */
-export const ONDAS=[
-  ['rato',10,14.7],['rato',10.6,15.3],['rato',11.2,14.4],['rato',12.6,15.2],['geladeira',13.3,14.6],
-  ['rato',12.4,12.5],['rato',13,12.1],['rato',13.2,10.5],['rato',15.8,10.6],['geladeira',16,9],['ratao',14.8,9.4,'fus'],['rato',13.8,9.2],
-  ['rato',10.4,9.6],['rato',9.6,10.2],['geladeira',8.3,9.8],['rato',5.2,9.8],['rato',5.6,10.6],['rato',5.6,7.8],['rato',6.2,7.2],
-  ['geladeira',4.4,5],['geladeira',7,4.2],['duplex',5.6,3.8,'fus'],['rato',5,5.4],['rato',6.6,5.6],
-  ['rato',16,15.1],['rato',16.8,14.5],['geladeira',17.6,15.1],['rato',19.4,14.4],['rato',21,14.4],['rato',21.4,16.6],['geladeira',23.4,14.6],['ratao',22.4,15.6,'fus'],['rato',23.6,16.4],['geladeira',20.6,16.8],
-  ['rato',20.4,12.4],['rato',21,11.6],['rato',21.8,10.8],['geladeira',21.8,10],['rato',19,9.6],['rato',18.4,10.2]];
+/* Quem aparece em cada etapa da missão: [tipo, coluna, linha, extra] no desenho do mapa.
+   'fus' larga um fusível. FORCA multiplica vida e dano de quem chega em cada leva. */
+export const FORCA={1:1,3:1.45,5:1.8};
+export const ONDAS={
+  1:[ /* rua de baixo e ladeira */ ['rato',10.6,29.4],['rato',11.4,30.2],['rato',12.8,29.6],['geladeira',15.6,29.5],['rato',16.4,30.2],['rato',19.6,28],['rato',21.4,27.4],['rato',22.2,30],['geladeira',21.6,29],['botijao',19.2,30.4],
+    /* subida para a caixa d'água */ ['rato',5.4,24.6],['rato',5.8,23.2],['rato',5.4,21.4],['rato',4.4,17.4],['rato',6.8,18.4],['rato',7.8,15.8],['geladeira',4.2,15.6],['rato',4.6,13],['rato',4.3,11.4],['botijao',4.6,10.2],
+    /* beco das geladeiras */ ['geladeira',4,7.4],['geladeira',8.4,4],['geladeira',9,7.2],['duplex',5.4,4.4,'fus'],['rato',4,4.6],['rato',7,6],['rato',7.6,3.6],['rato',12.4,5.4],['rato',13.4,5.8],['botijao',15.4,5.4],
+    /* rua do meio e pracinha do meio */ ['rato',11.6,16.4],['rato',12.8,16.8],['geladeira',15,16.4],['rato',16.4,16.2],['rato',19.4,14.6],['rato',20.4,17.6],['rato',23.8,14.4],['geladeira',24.2,18],['rato',20.6,22.4],['rato',20.4,23.6],
+    /* becos sem saída: ninguém manda ir lá, mas compensa */ ['ratao',13,21.2],['duplex',30,10.8],
+    /* rua para o campinho */ ['rato',25.4,29.6],['rato',26.4,30.2],['geladeira',28,29.5],['rato',29.4,29.4],['botijao',29.8,30.2],['rato',32.4,27.6],['rato',33.6,31],['rato',36.6,27.4],['geladeira',37.2,31],['geladeira',32.2,30.6],['ratao',35.6,29.2,'fus'],['rato',36.8,29.6],
+    /* oficina */ ['rato',35.4,24],['rato',35.8,22.4],['botijao',35.5,20.8],['rato',34.4,17],['rato',37.4,16.8],['geladeira',38,14.2],['geladeira',34,14],['duplex',36.6,15.2,'fus'],['rato',36,13.8],['rato',27.6,15.4],['rato',28.6,15.8],['geladeira',30.8,15.4],
+    /* feira */ ['rato',20,4.4],['rato',25.6,4],['rato',24.8,7.6]],
+  3:[ ['rato',15.6,16.4],['rato',14.4,16.8],['geladeira',12.4,16.4],['botijao',11,16.6],['botijao',10.8,16.2],['ratao',5.4,16.4],['rato',4.2,18.4],
+    ['botijao',20.5,21.6],['rato',20.4,22.8],['rato',20.6,23.4],['botijao',20.5,24.6],['geladeira',19.2,27.4],['geladeira',22.4,27.6],['duplex',21,30.2],['rato',12.6,29.6],['rato',13.4,30],['botijao',14.6,29.6],['rato',5.5,22.6],['rato',5.6,23.6],
+    ['rato',22.4,11.8],['rato',22.6,10.8],['botijao',22.5,10.2],['geladeira',19.4,3.6],['geladeira',26,3.6]],
+  5:[ ['rato',22.4,11.4],['rato',22.7,10.6],['botijao',22.5,12],['geladeira',24.4,14.4],['botijao',24.6,16],['rato',27.6,15.4],['rato',28.4,15.8],['rato',29.4,15.4],['botijao',30.4,15.6],['geladeira',31.6,15.4],
+    ['ratao',35,15.4],['rato',34,16.6],['rato',36.4,16.8],['geladeira',38,16],['duplex',37,13.8],['rato',35.4,11.4],['rato',35.6,10.6]]};
+/* Quem vem no apito do alto-falante, em cada chamada */
+export const APITO=[['rato','rato','rato'],['rato','botijao','rato','rato'],['geladeira','rato','rato','botijao']];
+/* Alto-falantes: caixa d'água, ladeira e feira. [coluna, linha] */
+export const RADIOS=[[6,17],[20.5,28.4],[22.5,3.4]];
+/* Garrafas de café: curam, completam 3 cafés e viram o ponto de volta. [coluna, linha] */
+export const GARRAFAS=[[4.2,29.2],[8.3,19],[19,18.6],[23,26.7],[23.6,9],[34.6,18.2],[36.2,11.6]];
+/* Poças que dão choque depois que a luz volta. Pegam bicho também. [coluna, linha, raio, segundos entre choques] */
+export const POCAS=[[13.6,16.5,2.6,3.2],[16.8,16.4,2.3,2.7],[11.2,29.5,2.6,3],[15,29.6,2.4,2.6],[26.8,29.5,2.6,3],[27,15.5,2.6,3],[30.2,15.4,2.5,2.6],[20.5,20.8,2.2,2.8],[22.5,11.4,2.2,3],[35.5,21.4,2.2,2.8],[14.6,5.5,2.4,2.8]];

@@ -5,7 +5,7 @@
   "description": "Jagerlaramais: A Várzea do Fim. RPG de ação no navegador.",
   "scripts": {
     "montar": "node montar.mjs",
-    "teste": "npm run montar && node testes/partidas.cjs && node testes/comandos.cjs && node testes/celular.cjs"
+    "teste": "npm run montar && node testes/partidas.cjs && node testes/comandos.cjs && node testes/celular.cjs && node testes/capitulo.cjs"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

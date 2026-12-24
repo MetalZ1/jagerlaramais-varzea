@@ -24,6 +24,7 @@ Depois abra `site/index.html` no navegador.
 | Quero mudar | Arquivo |
 |---|---|
 | Falas, missões, itens, inimigos e números | `src/conteudo.js` |
+| Chance de cair equipamento (`QUEDA`) e raridades (`RAR`) | `src/conteudo.js` |
 | Mapa do bairro e objetos | `src/mundo.js` |
 | Aparência dos personagens | `src/modelos.js` |
 | Regras, combate, controles e câmera | `src/jogo.js` |
